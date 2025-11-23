@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lensa PGRI Maluku Tengah</title>
+    
+    <meta property="og:title" content="Lensa PGRI Maluku Tengah">
+    <meta property="og:description" content="Biro Komunikasi & Informasi PGRI Kab. Maluku Tengah.">
+    <meta property="og:image" content="https://iili.io/f3DbWJI.png">
+    <meta property="og:type" content="website">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #1a1a1a; 
+            --accent-color: #d32f2f; 
+            --card-shadow: 0 10px 40px rgba(0,0,0,0.06);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            
+            /* BACKGROUND PILIHAN ANDA (OPSI 1: TECH GRID) */
+            background-color: #f8f9fa;
+            background-image: radial-gradient(#cbd5e0 1px, transparent 1px);
+            background-size: 24px 24px; /* Jarak antar titik */
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px; /* Default untuk HP */
+            margin: 0 auto;
+            transition: max-width 0.3s ease;
+        }
+
+        /* --- LAYOUT UTAMA --- */
+        .main-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* --- KARTU PROFIL (KIRI) --- */
+        .profile-card {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #ffffff;
+        }
+
+        /* --- KARTU KONTEN (KANAN/TUPOKSI) --- */
+        .content-card {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            text-align: left;
+            border: 1px solid #ffffff;
+        }
+
+        /* --- AREA LOGO --- */
+        .logo-area {
+            display: flex;
+            justify-content: center;
+            align-items: center; 
+            gap: 25px; 
+            margin-bottom: 1.5rem;
+        }
+
+        .logo-area img {
+            width: auto;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+            transition: transform 0.3s ease;
+        }
+
+        /* Penyesuaian Ukuran Logo agar Seimbang */
+        .img-pgri { height: 85px; }
+        .img-pemda { height: 75px; } /* Sedikit lebih kecil agar visual seimbang */
+
+        .logo-area img:hover { transform: scale(1.1); }
+        
+        h1 { 
+            font-size: 1.35rem; 
+            color: var(--primary-color); 
+            margin: 0; 
+            line-height: 1.35;
+            font-weight: 700;
+        }
+        
+        .badge-kominfo {
+            display: inline-block;
+            background: #f1f3f5;
+            color: #555;
+            font-size: 0.7rem;
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-bottom: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 800;
+            border: 1px solid #e9ecef;
+        }
+
+        p.subtitle { 
+            color: #666; 
+            font-size: 0.95rem; 
+            margin-top: 10px;
+            margin-bottom: 2rem; 
+        }
+
+        /* --- TOMBOL LINK --- */
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 12px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .social-btn:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+        }
+
+        .btn-ig { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+        .btn-yt { background-color: #FF0000; }
+        
+        /* Tombol Upload (Biru Profesional) */
+        .btn-upload { 
+            background: linear-gradient(135deg, #0061f2 0%, #00c6f9 100%);
+            margin-top: 25px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .social-btn i { font-size: 1.3rem; margin-right: 10px; }
+
+        /* --- TUPOKSI CONTENT --- */
+        .tupoksi-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 15px;
+        }
+
+        .tupoksi-header i {
+            color: var(--accent-color);
+            margin-right: 12px;
+            font-size: 1.4rem;
+        }
+
+        .content-card h2 { font-size: 1.25rem; margin: 0; color: #333; }
+
+        .tupoksi-intro {
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            font-style: italic;
+            padding: 15px;
+            background: #fff5f5; /* Background merah muda sangat tipis */
+            border-left: 4px solid var(--accent-color);
+            border-radius: 6px;
+        }
+
+        .tupoksi-list { list-style: none; padding: 0; margin: 0; }
+        .tupoksi-list li {
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            color: #333;
+            line-height: 1.7;
+            display: flex;
+            align-items: flex-start;
+            text-align: justify;
+        }
+        .tupoksi-list li::before {
+            content: "\f058";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 400;
+            color: var(--accent-color);
+            margin-right: 15px;
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+
+        footer { 
+            margin-top: 2rem; 
+            font-size: 0.8rem; 
+            color: #999; 
+            text-align: center;
+        }
+
+        /* --- MEDIA QUERY: KHUSUS TAMPILAN LAPTOP (Responsive) --- */
+        @media (min-width: 900px) {
+            .container {
+                max-width: 1050px; /* Lebar maksimal di laptop */
+                padding-top: 2rem;
+            }
+
+            .main-layout {
+                display: grid;
+                grid-template-columns: 360px 1fr; /* Kiri 360px, Kanan sisa layar */
+                gap: 35px;
+                align-items: start;
+            }
+
+            /* Membuat bagian kiri menempel saat di-scroll (Sticky) */
+            .profile-card {
+                position: sticky;
+                top: 30px; /* Jarak dari atas saat nempel */
+            }
+
+            h1 { font-size: 1.5rem; }
+            .img-pgri { height: 95px; }
+            .img-pemda { height: 85px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div class="main-layout">
+            
+            <div class="profile-card">
+                <span class="badge-kominfo">Official Link</span>
+
+                <div class="logo-area">
+                    <img src="https://iili.io/f3DbWJI.png" alt="Logo PGRI" class="img-pgri" title="PGRI">
+                    <img src="https://iili.io/fF5wOhb.png" alt="Logo Kab. Maluku Tengah" class="img-pemda" title="Kabupaten Maluku Tengah">
+                </div>
+
+                <h1>Biro Komunikasi & Informasi<br>PGRI Kab. Maluku Tengah</h1>
+                <p class="subtitle">Memperkuat Citra, Membangun Sinergi</p>
+
+                <a href="https://www.instagram.com/pgri_malukutengah/" target="_blank" class="social-btn btn-ig">
+                    <i class="fab fa-instagram"></i> Follow Instagram
+                </a>
+                
+                <a href="https://www.youtube.com/channel/UCaWT8_APY9pa7rslry05Qlw" target="_blank" class="social-btn btn-yt">
+                    <i class="fab fa-youtube"></i> Subscribe YouTube
+                </a>
+
+                <a href="https://alex-bahy.github.io/kominfo-PGRI-Maluku-Tengah2/" target="_blank" class="social-btn btn-upload">
+                    <i class="fas fa-cloud-upload-alt"></i> Kirim Dokumen Foto & Video
+                </a>
+
+                <footer>
+                    &copy; 2025 PGRI Kabupaten Maluku Tengah.<br>
+                    Biro Komunikasi dan Informasi
+                </footer>
+            </div>
+
+            <div class="content-card">
+                <div class="tupoksi-header">
+                    <i class="fas fa-bullhorn"></i>
+                    <h2>Tugas Pokok & Fungsi</h2>
+                </div>
+                
+                <p class="tupoksi-intro">
+                    Membantu Ketua dalam mengelola strategi komunikasi organisasi, publikasi, serta distribusi informasi yang efektif melalui berbagai media untuk memperkuat citra PGRI, membangun kesadaran publik, serta menjaga keterbukaan dan partisipasi anggota.
+                </p>
+
+                <ul class="tupoksi-list">
+                    <li>
+                        <strong>Strategi Komunikasi:</strong> Menyusun dan mengimplementasikan strategi komunikasi organisasi, termasuk pesan utama, saluran komunikasi, dan audiens sasaran untuk memperkuat identitas dan citra positif PGRI.
+                    </li>
+                    <li>
+                        <strong>Manajemen Media:</strong> Mengelola media informasi resmi organisasi, seperti website, media sosial, buletin, dan publikasi digital, agar informasi kegiatan dan kebijakan PGRI tersampaikan secara tepat, cepat, dan terpercaya.
+                    </li>
+                    <li>
+                        <strong>Publikasi & Dokumentasi:</strong> Menyusun materi publikasi dan dokumentasi kegiatan organisasi, dalam bentuk berita, infografis, foto, dan video untuk keperluan internal dan eksternal organisasi.
+                    </li>
+                    <li>
+                        <strong>Hubungan Kemitraan:</strong> Menjalin hubungan kemitraan dengan media massa dan lembaga komunikasi, guna memperluas jangkauan pesan organisasi serta membangun opini publik yang positif terhadap kiprah PGRI.
+                    </li>
+                </ul>
+            </div>
+
+        </div> </div>
+
+</body>
+</html>
